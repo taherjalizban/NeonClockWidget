@@ -23,7 +23,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Extract project
-        run: unzip -q MortalFlameClock_Project.zip -d project
+        run: run: unzip -q 'MortalFlameClock_Project (2).zip' -d project
 
       - name: Build APK
         working-directory: project
