@@ -1,5 +1,5 @@
 
-name: Build Neon Clock APK
+name: Build Mortal Flame Clock APK
 
 on:
   workflow_dispatch:
@@ -23,25 +23,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Extract project
-        run: unzip -q NeonClockWidget_Project.zip -d project
-
-      - name: Align Java and Kotlin targets
-        working-directory: project
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("app/build.gradle.kts")
-          s = p.read_text()
-          s = s.replace("android {", """android {
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-              kotlinOptions {
-                  jvmTarget = "17"
-              }""", 1)
-          p.write_text(s)
-          PY
+        run: unzip -q MortalFlameClock_Project.zip -d project
 
       - name: Build APK
         working-directory: project
@@ -50,5 +32,5 @@ jobs:
       - name: Save APK
         uses: actions/upload-artifact@v4
         with:
-          name: NeonClock-APK
+          name: MortalFlame-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
